@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useRef } from 'react'
 
 import { CtaSection } from '@/components/sections/cta-section'
+import { SocialsBand } from '@/components/sections/socials-band'
 import { SectionTitle } from '@/components/ui/section-title'
 import { useContent } from '@/hooks/use-content'
 import { getIcon } from '@/lib/icons'
@@ -30,7 +31,7 @@ function AboutHero({ hero }: { hero: typeof defaults.hero }) {
   const { lead, accent } = splitTitle(hero.title)
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-border/60 bg-[oklch(0.975_0.012_285)] dark:bg-[oklch(0.16_0.02_285)]">
+    <section className="relative isolate overflow-hidden border-b border-border/60 bg-[oklch(0.97_0.012_85)] dark:bg-[oklch(0.16_0.015_85)]">
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
@@ -66,11 +67,11 @@ function AboutHero({ hero }: { hero: typeof defaults.hero }) {
               {hero.eyebrow}
             </p>
 
-            <h1 className="mt-6 font-display text-balance pb-1 text-4xl leading-[1.15] font-semibold tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[56px]">
+            <h1 className="mt-6 font-display text-balance pb-1 text-4xl leading-[1.15] font-bold tracking-[-0.02em] uppercase text-foreground sm:text-5xl lg:text-[52px]">
               {lead ? (
                 <>
                   {lead}{' '}
-                  <span className="relative inline-block pb-1 font-serif italic font-normal tracking-[-0.01em] text-primary">
+                  <span className="relative inline-block font-serif font-normal normal-case tracking-normal text-[1.3em] leading-[0.9] text-primary">
                     {accent}
                   </span>
                 </>
@@ -116,7 +117,7 @@ function AboutHero({ hero }: { hero: typeof defaults.hero }) {
               aria-hidden
               style={{
                 background:
-                  'radial-gradient(ellipse at center, oklch(0.55 0.2 285 / 0.3) 0%, transparent 70%)',
+                  'radial-gradient(ellipse at center, oklch(0.7 0.1 85 / 0.3) 0%, transparent 70%)',
               }}
             />
 
@@ -127,7 +128,7 @@ function AboutHero({ hero }: { hero: typeof defaults.hero }) {
                 aria-hidden
                 style={{
                   background:
-                    'linear-gradient(135deg, oklch(0.55 0.2 285 / 0.4) 0%, oklch(0.91 0.012 264 / 0.5) 50%, oklch(0.55 0.2 285 / 0.4) 100%)',
+                    'linear-gradient(135deg, oklch(0.7 0.1 85 / 0.4) 0%, oklch(0.91 0.012 264 / 0.5) 50%, oklch(0.7 0.1 85 / 0.4) 100%)',
                   WebkitMask:
                     'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                   WebkitMaskComposite: 'xor',
@@ -165,7 +166,7 @@ function AboutHero({ hero }: { hero: typeof defaults.hero }) {
                       key={i}
                       className="size-7 rounded-full ring-2 ring-background"
                       style={{
-                        background: `linear-gradient(135deg, oklch(${0.55 + i * 0.05} 0.18 ${260 + i * 15} / 0.8), oklch(${0.65 + i * 0.04} 0.15 ${285 + i * 10} / 0.6))`,
+                        background: `linear-gradient(135deg, oklch(${0.55 + i * 0.05} 0.18 ${260 + i * 15} / 0.8), oklch(${0.65 + i * 0.04} 0.15 ${85 + i * 10} / 0.6))`,
                       }}
                       aria-hidden
                     />
@@ -220,7 +221,7 @@ function ValuesTimeline({ values }: { values: any[] }) {
                 transition={{ duration: 0.4, ease, delay: 0.15 }}
                 className="absolute left-4 top-6 z-10 -translate-x-1/2 md:left-1/2"
               >
-                <span className="relative flex size-10 items-center justify-center rounded-full bg-background ring-1 ring-primary/30 shadow-[0_0_20px_oklch(0.55_0.2_285/0.4)] dark:shadow-[0_0_20px_oklch(0.55_0.2_285/0.5)]">
+                <span className="relative flex size-10 items-center justify-center rounded-full bg-background ring-1 ring-primary/30 shadow-[0_0_20px_oklch(0.78_0.1_85/0.4)] dark:shadow-[0_0_20px_oklch(0.78_0.1_85/0.5)]">
                   {/* Overlay gradient sur fond opaque */}
                   <span
                     className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/15 to-primary/5"
@@ -248,7 +249,7 @@ function ValuesTimeline({ values }: { values: any[] }) {
                     aria-hidden
                     style={{
                       background:
-                        'linear-gradient(135deg, oklch(0.55 0.2 285 / 0.35) 0%, oklch(0.91 0.012 264 / 0.6) 50%, oklch(0.55 0.2 285 / 0.35) 100%)',
+                        'linear-gradient(135deg, oklch(0.7 0.1 85 / 0.35) 0%, oklch(0.91 0.012 264 / 0.6) 50%, oklch(0.7 0.1 85 / 0.35) 100%)',
                       WebkitMask:
                         'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                       WebkitMaskComposite: 'xor',
@@ -284,6 +285,95 @@ function ValuesTimeline({ values }: { values: any[] }) {
   )
 }
 
+function FoundersSection() {
+  const founders = (aboutContent as any).founders as Array<{
+    name: string
+    hook: string
+    image: string
+    paragraphs: string[]
+  }>
+  const nameStory = (aboutContent as any).nameStory as { label: string; text: string }
+
+  return (
+    <section className="border-b border-border/60 bg-background">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <SectionTitle eyebrow="Les fondateurs" title="Stéphane & Julie" />
+
+        <div className="mt-16 space-y-20 lg:space-y-28">
+          {founders.map((f, i) => {
+            const isReversed = i % 2 === 1
+            return (
+              <motion.article
+                key={f.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, ease }}
+                className={`grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16 ${
+                  isReversed ? 'lg:[&>*:first-child]:order-2' : ''
+                }`}
+              >
+                {/* Portrait rond avec ring doré */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.7, ease, delay: 0.1 }}
+                  className="relative mx-auto aspect-square w-full max-w-[380px] overflow-hidden rounded-full shadow-[0_30px_60px_-25px_oklch(0.7_0.1_85/0.45)] ring-4 ring-primary/15"
+                >
+                  <Image
+                    src={f.image}
+                    alt={f.name}
+                    fill
+                    sizes="(min-width:1024px) 380px, 80vw"
+                    loading="lazy"
+                    className="object-cover"
+                  />
+                </motion.div>
+
+                {/* Texte */}
+                <div>
+                  <h3 className="font-serif text-5xl leading-none text-primary sm:text-6xl">
+                    {f.hook}
+                  </h3>
+                  <div className="mt-7 space-y-5">
+                    {f.paragraphs.map((p, pi) => (
+                      <p
+                        key={pi}
+                        className="text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            )
+          })}
+        </div>
+
+        {/* Anecdote sur le nom "Just Travel" */}
+        {nameStory ? (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6, ease }}
+            className="mx-auto mt-20 max-w-3xl rounded-3xl bg-gradient-to-br from-primary/12 to-primary/5 p-8 ring-1 ring-primary/25 sm:p-10"
+          >
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+              {nameStory.label}
+            </p>
+            <p className="mt-4 text-balance text-lg leading-relaxed text-foreground sm:text-xl">
+              {nameStory.text}
+            </p>
+          </motion.div>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
 export function AboutContent() {
   const { data } = useContent('about', defaults)
   const hero = data.hero ?? defaults.hero
@@ -294,14 +384,16 @@ export function AboutContent() {
     <>
       <AboutHero hero={hero} />
 
-      <section className="border-b border-border/60 bg-background">
+      <FoundersSection />
+
+      <section className="border-b border-border/60 bg-[oklch(0.985_0.004_264)] dark:bg-[oklch(0.14_0.02_264)]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <SectionTitle eyebrow="Nos valeurs" title="Ce qui nous guide au quotidien" />
           <ValuesTimeline values={values} />
         </div>
       </section>
 
-      <section className="border-b border-border/60 bg-[oklch(0.975_0.012_285)] dark:bg-[oklch(0.16_0.02_285)]">
+      <section className="border-b border-border/60 bg-[oklch(0.97_0.012_85)] dark:bg-[oklch(0.16_0.015_85)]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <SectionTitle eyebrow="En images" title="Notre quotidien" />
           <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
@@ -339,6 +431,11 @@ export function AboutContent() {
           </div>
         </div>
       </section>
+
+      <SocialsBand
+        title="Suivez l'équipe au quotidien"
+        description="Coulisses des préparatifs, photos de séjours, témoignages : Stéphane, Julie et Geoffrey partagent leur aventure sur les réseaux."
+      />
 
       <CtaSection />
     </>

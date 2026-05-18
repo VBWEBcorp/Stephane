@@ -1,24 +1,16 @@
 import {
-  Eye,
-  Handshake,
-  HeartHandshake,
-  Lightbulb,
-  Rocket,
-  Shield,
-  Sparkles,
-  Target,
+  Award,
+  Compass,
+  Heart,
+  UserCog,
   type LucideIcon,
 } from 'lucide-react'
 
 const values: { icon: LucideIcon; label: string }[] = [
-  { icon: Sparkles, label: 'Excellence' },
-  { icon: Handshake, label: 'Confiance' },
-  { icon: Lightbulb, label: 'Innovation' },
-  { icon: Eye, label: 'Transparence' },
-  { icon: Rocket, label: 'Performance' },
-  { icon: HeartHandshake, label: 'Proximité' },
-  { icon: Shield, label: 'Fiabilité' },
-  { icon: Target, label: 'Sur mesure' },
+  { icon: Compass, label: 'Voyages sur-mesure' },
+  { icon: UserCog, label: 'Accompagnement personnalisé' },
+  { icon: Award, label: 'Expertise & confiance' },
+  { icon: Heart, label: 'Passion & évasion' },
 ]
 
 function ValuesTrack({

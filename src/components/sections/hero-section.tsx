@@ -1,11 +1,12 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Star } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
+import { SocialLinks } from '@/components/layout/social-links'
 import { ValuesMarquee } from '@/components/sections/values-marquee'
 import { Button } from '@/components/ui/button'
 import { useContent } from '@/hooks/use-content'
@@ -14,13 +15,25 @@ import { heroContent as defaults } from '@/lib/site-content'
 const ease = [0.22, 1, 0.36, 1] as const
 const INTERVAL = 5000
 
+// Split sur les phrases ('.'): la dernière devient l'accent italique-script,
+// les autres deviennent le bloc bold uppercase.
 function splitTitle(title: string): { lead: string; accent: string } {
+  const sentences = title
+    .trim()
+    .split('.')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (sentences.length >= 2) {
+    return {
+      lead: sentences.slice(0, -1).join('. ') + '.',
+      accent: sentences[sentences.length - 1] + '.',
+    }
+  }
   const words = title.trim().split(/\s+/)
   if (words.length <= 2) return { lead: '', accent: title }
-  const accentCount = Math.min(2, Math.max(1, Math.floor(words.length / 3)))
   return {
-    lead: words.slice(0, words.length - accentCount).join(' '),
-    accent: words.slice(words.length - accentCount).join(' '),
+    lead: words.slice(0, -1).join(' '),
+    accent: words[words.length - 1],
   }
 }
 
@@ -28,6 +41,7 @@ export function HeroSection() {
   const { data } = useContent('home', { hero: defaults })
   const hero = data.hero ?? defaults
   const images: string[] = hero.images ?? defaults.images
+  const tagline: string | undefined = (hero as { tagline?: string }).tagline
   const [current, setCurrent] = useState(0)
   const { lead, accent } = splitTitle(hero.title)
 
@@ -63,49 +77,53 @@ export function HeroSection() {
           </motion.div>
         </AnimatePresence>
         {/* Overlay sombre pour lisibilité du texte */}
-        <div className="absolute inset-0 bg-black/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
+      <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease }}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-2xl"
         >
           {/* Eyebrow */}
-          <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase text-white/70">
+          <p className="font-display text-[11px] font-semibold tracking-[0.28em] uppercase text-[oklch(0.85_0.08_85)]">
             {hero.eyebrow}
           </p>
 
-          {/* Titre avec mot accentué en serif italic + violet uni */}
-          <h1 className="mt-6 font-display text-balance pb-1 text-4xl leading-[1.15] font-semibold tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+          {/* Titre : bloc bold uppercase + accent Carattere script doré */}
+          <h1 className="mt-5 font-display text-balance text-white">
             {lead ? (
               <>
-                {lead}{' '}
-                <span className="relative inline-block pb-1 font-serif italic font-normal tracking-[-0.01em] text-[oklch(0.78_0.15_285)]">
+                <span className="block text-[clamp(2.25rem,6vw,4.25rem)] font-bold uppercase leading-[1.05] tracking-[-0.01em]">
+                  {lead}
+                </span>
+                <span className="mt-2 block font-serif font-normal leading-[1] text-[oklch(0.82_0.1_85)] text-[clamp(2.75rem,7vw,5.5rem)]">
                   {accent}
                 </span>
               </>
             ) : (
-              accent
+              <span className="block text-[clamp(2.25rem,6vw,4.25rem)] font-bold uppercase leading-[1.05]">
+                {accent}
+              </span>
             )}
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75 sm:text-xl">
+          <p className="mt-7 max-w-md text-pretty text-base leading-relaxed text-white/85 sm:text-lg">
             {hero.description}
           </p>
 
           {/* CTAs */}
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             {/* CTA primary premium */}
             <Link
               href="/contact"
-              className="group/cta relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-xl px-5 text-sm font-medium text-primary-foreground shadow-[0_8px_24px_-8px_oklch(0.48_0.22_285/0.5)] transition-all hover:shadow-[0_12px_32px_-8px_oklch(0.48_0.22_285/0.6)] active:translate-y-px"
+              className="group/cta relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-xl px-5 text-sm font-medium text-primary-foreground shadow-[0_8px_24px_-8px_oklch(0.62_0.11_85/0.5)] transition-all hover:shadow-[0_12px_32px_-8px_oklch(0.62_0.11_85/0.6)] active:translate-y-px"
             >
               <span
-                className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[oklch(0.42_0.22_280)] dark:from-primary dark:via-primary dark:to-[oklch(0.65_0.18_280)]"
+                className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[oklch(0.58_0.11_80)] dark:from-primary dark:via-primary dark:to-[oklch(0.78_0.1_80)]"
                 aria-hidden
               />
               <span
@@ -133,43 +151,25 @@ export function HeroSection() {
             </Button>
           </div>
 
-          {/* Social proof : rating + avatars */}
-          <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5">
-            <div className="flex -space-x-2">
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="size-7 rounded-full ring-2 ring-black/30"
-                  style={{
-                    background: `linear-gradient(135deg, oklch(${0.55 + i * 0.05} 0.18 ${260 + i * 15} / 0.85), oklch(${0.65 + i * 0.04} 0.15 ${285 + i * 10} / 0.65))`,
-                  }}
-                  aria-hidden
-                />
-              ))}
-            </div>
-            <div className="flex items-center gap-2 text-sm">
-              <div className="flex items-center gap-0.5 text-amber-300">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="size-3.5 fill-current" aria-hidden />
-                ))}
-              </div>
-              <span className="font-medium text-white">4.9/5</span>
-              <span className="text-white/70">· 200+ clients satisfaits</span>
-            </div>
+          {/* Réseaux sociaux */}
+          <div className="mt-9">
+            <SocialLinks variant="dark" size="sm" label="Suivez-nous" />
           </div>
         </motion.div>
 
         {/* Indicateurs carousel */}
         {images.length > 1 && (
-          <div className="mt-12 flex justify-center gap-2">
+          <div className="mt-14 flex gap-2">
             {images.map((_, i) => (
               <button
                 key={i}
                 type="button"
                 aria-label={`Image ${i + 1}`}
                 onClick={() => setCurrent(i)}
-                className={`h-1 rounded-full transition-all duration-500 ${
-                  i === current ? 'w-8 bg-white' : 'w-4 bg-white/35 hover:bg-white/55'
+                className={`h-[2px] rounded-full transition-all duration-500 ${
+                  i === current
+                    ? 'w-10 bg-[oklch(0.82_0.1_85)]'
+                    : 'w-5 bg-white/35 hover:bg-white/55'
                 }`}
               />
             ))}
@@ -177,9 +177,19 @@ export function HeroSection() {
         )}
       </div>
 
+      {/* Marquee des valeurs (4 piliers) */}
       <div className="relative">
         <ValuesMarquee variant="dark" />
       </div>
+
+      {/* Bandeau doré — tagline brand */}
+      {tagline ? (
+        <div className="bg-[oklch(0.78_0.1_85)] py-4">
+          <p className="text-center font-display text-[11px] sm:text-xs font-medium uppercase tracking-[0.32em] text-white">
+            {tagline}
+          </p>
+        </div>
+      ) : null}
     </section>
   )
 }

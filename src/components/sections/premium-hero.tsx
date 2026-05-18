@@ -51,7 +51,7 @@ export function PremiumHero({
   return (
     <section
       className={`relative isolate overflow-hidden border-b border-border/60 ${
-        hasBgImage ? 'bg-background' : 'bg-[oklch(0.975_0.012_285)] dark:bg-[oklch(0.16_0.02_285)]'
+        hasBgImage ? 'bg-background' : 'bg-[oklch(0.97_0.012_85)] dark:bg-[oklch(0.16_0.015_85)]'
       }`}
     >
       {/* Image de fond plein largeur + overlay sombre + fade vers le bas (style Blog) */}
@@ -129,16 +129,16 @@ export function PremiumHero({
             </p>
 
             <h1
-              className={`mt-6 font-display text-balance pb-1 text-4xl leading-[1.15] font-semibold tracking-[-0.035em] sm:text-5xl ${
-                hasImage ? 'lg:text-[56px]' : 'lg:text-[60px]'
+              className={`mt-6 font-display text-balance pb-1 text-4xl leading-[1.15] font-bold tracking-[-0.02em] uppercase sm:text-5xl ${
+                hasImage ? 'lg:text-[52px]' : 'lg:text-[56px]'
               } ${darkOver ? 'text-white' : 'text-foreground'}`}
             >
               {lead ? (
                 <>
                   {lead}{' '}
                   <span
-                    className={`relative inline-block pb-1 font-serif italic font-normal tracking-[-0.01em] ${
-                      darkOver ? 'text-[oklch(0.78_0.15_285)]' : 'text-primary'
+                    className={`relative inline-block font-serif font-normal normal-case tracking-normal text-[1.3em] leading-[0.9] ${
+                      darkOver ? 'text-[oklch(0.82_0.1_85)]' : 'text-primary'
                     }`}
                   >
                     {accent}
@@ -174,7 +174,7 @@ export function PremiumHero({
                 aria-hidden
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, oklch(0.55 0.2 285 / 0.3) 0%, transparent 70%)',
+                    'radial-gradient(ellipse at center, oklch(0.7 0.1 85 / 0.3) 0%, transparent 70%)',
                 }}
               />
 
@@ -184,7 +184,7 @@ export function PremiumHero({
                   aria-hidden
                   style={{
                     background:
-                      'linear-gradient(135deg, oklch(0.55 0.2 285 / 0.4) 0%, oklch(0.91 0.012 264 / 0.5) 50%, oklch(0.55 0.2 285 / 0.4) 100%)',
+                      'linear-gradient(135deg, oklch(0.7 0.1 85 / 0.4) 0%, oklch(0.91 0.012 264 / 0.5) 50%, oklch(0.7 0.1 85 / 0.4) 100%)',
                     WebkitMask:
                       'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                     WebkitMaskComposite: 'xor',

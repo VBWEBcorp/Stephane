@@ -1,19 +1,24 @@
 export const siteConfig = {
-  name: 'Nom Entreprise',
-  url: 'https://ouibo.fr',
+  name: 'Just Travel',
+  url: 'https://www.agence-just-travel.com',
   locale: 'fr_FR',
   description:
-    'Votre entreprise - description courte et percutante de votre activité. Adaptez cette ligne à votre domaine.',
-  ogImage: 'https://www.example.com/og.png',
-  twitterHandle: '@votrecompte',
-  themeColor: '#6d28d9',
-  phone: '+33 1 23 45 67 89',
-  email: 'contact@example.com',
+    "Agence de voyage spécialisée dans les séjours adaptés aux personnes en situation de handicap moteur, cérébrolésion ou traumatisme crânien. S'adapter, pour vous faire voyager.",
+  ogImage: 'https://www.agence-just-travel.com/og.png',
+  twitterHandle: '@agence.just.travel',
+  themeColor: '#0ea5e9',
+  phone: '+33 6 15 05 45 09',
+  email: 'contact@agence-just-travel.com',
   address: {
-    street: '12 Rue Exemple',
-    city: 'Paris',
-    postalCode: '75001',
+    street: '160 av de la Lanterne',
+    city: 'Nice',
+    postalCode: '06200',
     country: 'FR',
+  },
+  socials: {
+    instagram: 'https://www.instagram.com/agence.just.travel/',
+    facebook: 'https://www.facebook.com/agence.just.travel',
+    linkedin: 'https://www.linkedin.com/company/agence-just-travel/',
   },
 } as const
 

@@ -11,11 +11,33 @@ import { storyContent as defaults } from '@/lib/site-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+// Surligne en bleu (effet marker) une liste de termes dans un paragraphe
+function highlightTerms(text: string, terms?: string[]) {
+  if (!terms || terms.length === 0) return text
+  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  const re = new RegExp(`(${escaped.join('|')})`, 'gi')
+  const parts = text.split(re)
+  return parts.map((part, i) => {
+    if (terms.some((t) => t.toLowerCase() === part.toLowerCase())) {
+      return (
+        <mark
+          key={i}
+          className="rounded-[3px] bg-primary/20 px-1 font-medium text-primary"
+        >
+          {part}
+        </mark>
+      )
+    }
+    return part
+  })
+}
+
 export function StorySection() {
   const { data } = useContent('home', { story: defaults })
   const story = data.story ?? defaults
   const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
+  const highlights: string[] | undefined = (story as { highlights?: string[] }).highlights
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -66,10 +88,10 @@ export function StorySection() {
               className="mt-7 space-y-5"
             >
               <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                {story.paragraph1}
+                {highlightTerms(story.paragraph1, highlights)}
               </p>
               <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                {story.paragraph2}
+                {highlightTerms(story.paragraph2, highlights)}
               </p>
             </motion.div>
 
@@ -103,7 +125,7 @@ export function StorySection() {
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ duration: 0.4, ease }}
-              className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted shadow-[0_20px_60px_-20px_rgba(0,0,0,0.2)] ring-1 ring-foreground/5"
+              className="relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-full bg-muted shadow-[0_30px_80px_-25px_oklch(0.58_0.22_245/0.35)] ring-4 ring-primary/10"
             >
               <motion.div className="absolute inset-0 -inset-y-8" style={{ y: imageY }}>
                 <Image

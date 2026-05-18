@@ -48,12 +48,12 @@ export function ContactContent() {
         {/* Trust row */}
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-white/80">
           <div className="flex items-center gap-2">
-            <Clock className="size-4 text-[oklch(0.78_0.15_285)]" aria-hidden />
+            <Clock className="size-4 text-[oklch(0.78_0.1_85)]" aria-hidden />
             <span>Réponse sous 24h</span>
           </div>
           <span className="hidden h-1 w-1 rounded-full bg-white/40 sm:inline" aria-hidden />
           <div className="flex items-center gap-2">
-            <Send className="size-4 text-[oklch(0.78_0.15_285)]" aria-hidden />
+            <Send className="size-4 text-[oklch(0.78_0.1_85)]" aria-hidden />
             <span>Devis gratuit</span>
           </div>
           <span className="hidden h-1 w-1 rounded-full bg-white/40 sm:inline" aria-hidden />
@@ -81,7 +81,7 @@ export function ContactContent() {
                   aria-hidden
                   style={{
                     background:
-                      'linear-gradient(135deg, oklch(0.55 0.2 285 / 0.4) 0%, oklch(0.91 0.012 264 / 0.55) 50%, oklch(0.55 0.2 285 / 0.4) 100%)',
+                      'linear-gradient(135deg, oklch(0.7 0.1 85 / 0.4) 0%, oklch(0.91 0.012 264 / 0.55) 50%, oklch(0.7 0.1 85 / 0.4) 100%)',
                     WebkitMask:
                       'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                     WebkitMaskComposite: 'xor',
@@ -113,7 +113,7 @@ export function ContactContent() {
                           name="firstname"
                           placeholder="Jean"
                           autoComplete="given-name"
-                          className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.55_0.2_285/0.1)]"
+                          className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.78_0.1_85/0.1)]"
                         />
                       </div>
                       <div className="space-y-2">
@@ -123,7 +123,7 @@ export function ContactContent() {
                           name="lastname"
                           placeholder="Dupont"
                           autoComplete="family-name"
-                          className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.55_0.2_285/0.1)]"
+                          className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.78_0.1_85/0.1)]"
                         />
                       </div>
                     </div>
@@ -135,7 +135,7 @@ export function ContactContent() {
                         type="email"
                         placeholder="jean@entreprise.fr"
                         autoComplete="email"
-                        className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.55_0.2_285/0.1)]"
+                        className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.78_0.1_85/0.1)]"
                       />
                     </div>
                     <div className="space-y-2">
@@ -148,7 +148,7 @@ export function ContactContent() {
                         type="tel"
                         placeholder="06 12 34 56 78"
                         autoComplete="tel"
-                        className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.55_0.2_285/0.1)]"
+                        className="h-11 rounded-xl bg-background/70 transition-shadow focus-visible:shadow-[0_0_0_4px_oklch(0.78_0.1_85/0.1)]"
                       />
                     </div>
                     <div className="space-y-2">
@@ -158,7 +158,7 @@ export function ContactContent() {
                         name="message"
                         rows={5}
                         placeholder="Décrivez votre projet en quelques mots..."
-                        className="w-full rounded-xl border border-input bg-background/70 px-3.5 py-3 text-sm leading-relaxed text-foreground transition-shadow placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-[0_0_0_4px_oklch(0.55_0.2_285/0.1)] focus-visible:outline-none"
+                        className="w-full rounded-xl border border-input bg-background/70 px-3.5 py-3 text-sm leading-relaxed text-foreground transition-shadow placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-[0_0_0_4px_oklch(0.78_0.1_85/0.1)] focus-visible:outline-none"
                       />
                     </div>
                     <Button type="submit" size="lg" className="w-full group">
@@ -185,7 +185,7 @@ export function ContactContent() {
                   aria-hidden
                   style={{
                     background:
-                      'linear-gradient(135deg, oklch(0.55 0.2 285 / 0.35) 0%, oklch(0.91 0.012 264 / 0.55) 50%, oklch(0.55 0.2 285 / 0.35) 100%)',
+                      'linear-gradient(135deg, oklch(0.7 0.1 85 / 0.35) 0%, oklch(0.91 0.012 264 / 0.55) 50%, oklch(0.7 0.1 85 / 0.35) 100%)',
                     WebkitMask:
                       'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                     WebkitMaskComposite: 'xor',
@@ -263,7 +263,7 @@ export function ContactContent() {
                   aria-hidden
                   style={{
                     background:
-                      'linear-gradient(135deg, oklch(0.55 0.2 285 / 0.3) 0%, oklch(0.91 0.012 264 / 0.5) 50%, oklch(0.55 0.2 285 / 0.3) 100%)',
+                      'linear-gradient(135deg, oklch(0.7 0.1 85 / 0.3) 0%, oklch(0.91 0.012 264 / 0.5) 50%, oklch(0.7 0.1 85 / 0.3) 100%)',
                     WebkitMask:
                       'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
                     WebkitMaskComposite: 'xor',

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 
+import { SocialLinks } from '@/components/layout/social-links'
 import { siteConfig } from '@/lib/seo'
 
 const navLinks = [
@@ -41,6 +42,7 @@ export function Footer() {
             <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
               {siteConfig.description}
             </p>
+            <SocialLinks variant="dark" size="sm" className="!mt-2" />
           </div>
 
           {/* Navigation */}
